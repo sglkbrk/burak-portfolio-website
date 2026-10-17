@@ -28,6 +28,7 @@ export default function Project({
             src={image} 
             className="object-cover  object-center"
             loading="lazy"
+            sizes="160px"
           />
           <div className="flex flex-row items-center justify-center z-10 absolute    space-x-6">
             {githubUrl && (

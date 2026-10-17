@@ -21,17 +21,17 @@ export default function Banner() {
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-label="Burak Sağlık introduction video"
           ></video>
         </div>
       </MotionDiv>
-      <p className="mb-4 text-[1.5rem] md:text-[2rem] font-bold ">
+      <div className="mb-4 text-[1.5rem] md:text-[2rem] font-bold">
         <MotionDiv delayOffset={0.8}>Developer 🧑‍💻</MotionDiv>
-      </p>
-      <p className="mb-4 text-[1.7rem] md:text-[2.1rem] font-bold">
+      </div>
+      <div className="mb-4 text-[1.7rem] md:text-[2.1rem] font-bold">
         <MotionDiv delayOffset={1}>Photographer 📷</MotionDiv>
-      </p>
+      </div>
       <div className="space-y-4">
         <MotionDiv delayOffset={1.1}>
           <p>Welcome to my personal page!</p>

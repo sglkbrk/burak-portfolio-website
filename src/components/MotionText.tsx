@@ -7,7 +7,7 @@ export default function MotionText({ children, delayOffset = 0 }: { children: st
   const letters = Array.from(segmenter.segment(text), (s) => s.segment).map((letter) => (letter === ' ' ? '\u00A0' : letter));
 
   return (
-    <motion.div>
+    <motion.span className="inline-block">
       {letters.map((letter, index) => (
         <motion.span
           className="inline-flex"
@@ -24,6 +24,6 @@ export default function MotionText({ children, delayOffset = 0 }: { children: st
           {letter}
         </motion.span>
       ))}
-    </motion.div>
+    </motion.span>
   );
 }

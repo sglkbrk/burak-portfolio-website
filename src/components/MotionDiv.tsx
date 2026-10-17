@@ -1,8 +1,8 @@
 'use client';
 import { cn } from '@/utils/utils';
 import { motion, useAnimation, useInView } from 'framer-motion';
-import { ReactElement, useEffect, useRef } from 'react';
-export default function MotionDiv({ children, delayOffset }: { children: ReactElement | string; delayOffset?: number }) {
+import { ReactNode, useEffect, useRef } from 'react';
+export default function MotionDiv({ children, delayOffset }: { children: ReactNode; delayOffset?: number }) {
   const controls = useAnimation();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });

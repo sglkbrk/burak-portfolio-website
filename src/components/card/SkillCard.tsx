@@ -10,7 +10,8 @@ export default function SkillCard({ icon, name }: { icon: string; name: string }
             width={64}
             height={64}
             className="object-contain"
-            unoptimized
+            loading="lazy"
+            sizes="64px"
           />
         </div>
         <p className="tracking-wider  ">{name}</p>

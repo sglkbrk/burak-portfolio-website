@@ -61,7 +61,7 @@ export default function Projects() {
     }
   ];
   return (
-    <section className="my-4 mb-28 flex flex-col items-center gap-5 text-center md:mt-8" id="Projects">
+    <section className="my-4 mb-28 flex flex-col items-center gap-5 text-center md:mt-8" id="projects">
       <div className="text-center my-8">
         <MotionDiv delayOffset={0}>
           <h2 className="text-3xl font-semibold mb-6">My Projects</h2>
