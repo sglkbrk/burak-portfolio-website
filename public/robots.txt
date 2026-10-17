@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+
+# Host
+Host: https://www.buraksaglik.com
+
+# Sitemaps
+Sitemap: https://www.buraksaglik.com/sitemap.xml

@@ -4,6 +4,7 @@ import { Montserrat } from 'next/font/google';
 import Header from '@/components/Header';
 import Background from '@/components/Background';
 import Footer from '@/components/Footer';
+import ChatBot from '@/components/ChatBot';
 import Script from 'next/script';
 import localFont from 'next/font/local';
 
@@ -168,6 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Background />
         <main className="container lg:px-28">{children}</main>
         <Footer />
+        <ChatBot />
       </body>
     </html>
   );
