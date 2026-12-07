@@ -53,12 +53,14 @@ export default function ChatBot() {
     }
   }, []);
 
-  // Pencere ilk açıldığında input'a tek bir defa odaklan ve aşağı kaydır
+  // Pencere ilk açıldığında masaüstünde input'a odaklan ve aşağı kaydır
   useEffect(() => {
     if (isOpen) {
       scrollToBottom(false);
-      const timer = setTimeout(() => inputRef.current?.focus(), 150);
-      return () => clearTimeout(timer);
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const timer = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 150);
+        return () => clearTimeout(timer);
+      }
     }
   }, [isOpen, scrollToBottom]);
 
@@ -188,7 +190,7 @@ export default function ChatBot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="mb-4 flex flex-col w-[calc(100vw-2.5rem)] sm:w-[380px] h-[520px] max-h-[80vh] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
+            className="mb-4 flex flex-col w-[calc(100vw-2.5rem)] sm:w-[380px] h-[520px] max-h-[80dvh] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-zinc-100/80 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-zinc-800">
@@ -267,7 +269,7 @@ export default function ChatBot() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Bir soru yazın (istediğiniz dilde)..."
                 disabled={isLoading}
-                className="flex-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition disabled:opacity-50"
+                className="flex-1 min-w-0 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white rounded-xl px-3.5 py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition disabled:opacity-50"
               />
               <button
                 type="submit"
