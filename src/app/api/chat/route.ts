@@ -82,8 +82,8 @@ export async function POST(req: NextRequest) {
     // İlk deneme
     let openRouterResponse = await fetchOpenRouter();
 
-    // Ücretsiz sağlayıcı geçici bir hata verdiyse (429, 500, 502, 503) 1 kez arka planda tekrar dene
-    if (!openRouterResponse.ok && [429, 500, 502, 503, 504].includes(openRouterResponse.status)) {
+    // Ücretsiz sağlayıcı geçici bir hata verdiyse (404, 429, 500, 502, 503, 504) 1 kez arka planda tekrar dene
+    if (!openRouterResponse.ok && [404, 429, 500, 502, 503, 504].includes(openRouterResponse.status)) {
       console.warn(`OpenRouter ${openRouterResponse.status} hatası verdi, 1 saniye sonra tekrar deneniyor...`);
       await new Promise((res) => setTimeout(res, 1000));
       openRouterResponse = await fetchOpenRouter();
